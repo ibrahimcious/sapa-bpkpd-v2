@@ -1,65 +1,120 @@
+// app/page.tsx
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-export default function Home() {
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+interface Hero1Props {
+  badge?: string;
+  heading: string;
+  description: string;
+  buttons?: {
+    primary?: {
+      text: string;
+      url: string;
+    };
+    secondary?: {
+      text: string;
+      url: string;
+    };
+  };
+  image: {
+    src: string;
+    alt: string;
+  };
+}
+
+function Hero1({
+  badge = "✨ Your Website Builder",
+  heading = "Blocks Built With Shadcn & Tailwind",
+  description = "Finely crafted components built with React, Tailwind and Shadcn UI. Developers can copy and paste these blocks directly into their project.",
+  buttons = {
+    primary: {
+      text: "Discover all components",
+      url: "https://www.shadcnblocks.com",
+    },
+    secondary: {
+      text: "View on GitHub",
+      url: "https://www.shadcnblocks.com",
+    },
+  },
+  image = {
+    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
+    alt: "Hero section demo image showing interface components",
+  },
+}: Hero1Props) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <section className="px-32 py-10">
+      <div className="container">
+        <div className="grid items-center gap-8 lg:grid-cols-2">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            {badge && (
+              <Badge variant="outline">
+                {badge}
+                <ArrowUpRight className="ml-2 size-4" />
+              </Badge>
+            )}
+            <h1 className="my-6 text-pretty text-4xl font-bold lg:text-6xl">
+              {heading}
+            </h1>
+            <p className="text-muted-foreground mb-8 max-w-xl lg:text-xl">
+              {description}
+            </p>
+            <div className="flex w-full flex-col justify-center gap-2 sm:flex-row lg:justify-start">
+              {buttons.primary && (
+                <Button asChild className="w-full sm:w-auto">
+                  <a href={buttons.primary.url}>{buttons.primary.text}</a>
+                </Button>
+              )}
+              {buttons.secondary && (
+                <Button asChild variant="outline" className="w-full sm:w-auto">
+                  <a href={buttons.secondary.url}>
+                    {buttons.secondary.text}
+                    <ArrowRight className="ml-2 size-4" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex justify-center lg:justify-end">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src={image.src}
+              alt={image.alt}
+              width={600}
+              height={400}
+              className="max-h-96 w-full rounded-md object-contain"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Page() {
+  return (
+    <main className="min-h-screen bg-background">
+      <Hero1
+        badge="🤖 SAPA-BPKPD"
+        heading="SAPA-BPKPD"
+        description="Asisten digital untuk membantu masyarakat dan pegawai memahami layanan BPKPD dengan cepat, akurat, dan tanpa ribet."
+        buttons={{
+          primary: {
+            text: "Mulai Bertanya",
+            url: "/chat/user",
+          },
+          secondary: {
+            text: "Pelajari Fitur",
+            url: "#fitur",
+          },
+        }}
+        image={{
+          src: "/pasuruan.png", // taruh file ini di /public
+          alt: "Tampilan chatbot layanan BPKPD",
+        }}
+      />
+    </main>
   );
 }
